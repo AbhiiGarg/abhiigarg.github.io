@@ -609,7 +609,7 @@ const cvConfigs = {
     pdfHref: 'reports/Abhishek_Garg_SOC_Analyst_Resume.pdf'
   },
   vapt: {
-    title: 'VAPT Trainee — Resume',
+    title: 'Junior VAPT Analyst — Resume',
     previewHtml: 'reports/vapt-resume-preview.html',
     pdfHref: 'reports/Abhishek_Garg_VAPT_Resume.pdf'
   }
