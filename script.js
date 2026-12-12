@@ -136,12 +136,12 @@ const roleModes = {
     profileNote: 'SOC metrics represent controlled lab telemetry and supplied-log analysis; alerts are investigation signals, not proof of malicious activity.'
   },
   vapt: {
-    eyebrow: 'HIRING FOCUS / VAPT TRAINEE',
-    kicker: 'PENETRATION TESTING × WEB & NETWORK SECURITY',
-    headline: 'VAPT &amp; Pentest <br class="br-desktop">Trainee',
+    eyebrow: 'HIRING FOCUS / JUNIOR VAPT ANALYST',
+    kicker: 'PENETRATION TESTING × WEB, API & NETWORK SECURITY',
+    headline: 'Junior VAPT <br class="br-desktop">Analyst',
     intro: 'Former SDET with 1.5+ years at InfoEdge, moving into penetration testing. Hands-on Nmap reconnaissance, Burp Suite web testing, Wireshark packet analysis and exploitation validation across intentionally vulnerable labs, with reports and remediation notes.',
-    positioning: '<strong>Primary application track:</strong> VAPT / Penetration Testing Trainee. <strong>Additional track:</strong> SOC Analyst / L1 Security Operations. I maintain separate resumes for each.',
-    contact: 'Currently targeting VAPT / Penetration Testing Trainee roles; also open to SOC Analyst Trainee / L1 opportunities. Use the matching resume above.',
+    positioning: '<strong>Primary application track:</strong> Junior VAPT Analyst / Web Penetration Testing. <strong>Additional track:</strong> SOC Analyst / L1 Security Operations. I maintain separate resumes for each.',
+    contact: 'Currently targeting Junior VAPT Analyst / Penetration Testing roles; also open to SOC Analyst / L1 opportunities. Use the matching resume above.',
     projects: 'View VAPT projects ↘',
     resume: 'Download VAPT resume ↓',
     resumeHref: 'reports/Abhishek_Garg_VAPT_Resume.pdf',
@@ -287,7 +287,7 @@ function applyRoleView(role, options = {}) {
   if (contactBlurb) contactBlurb.textContent = mode.contact;
 
   document.title = role === 'vapt'
-    ? 'Abhishek Garg | VAPT Trainee & Penetration Testing Portfolio'
+    ? 'Abhishek Garg | Junior VAPT Analyst & Penetration Testing Portfolio'
     : 'Abhishek Garg | SOC Analyst Trainee & Cybersecurity Portfolio';
 
   applyProjectFilter(role);
