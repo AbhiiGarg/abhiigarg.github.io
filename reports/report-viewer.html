@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Report Preview — Abhishek Garg</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      flex-wrap: wrap;
+    }
+    .bar-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .bar-meta {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-left: 8px;
+      font-weight: 400;
+    }
+    .btn-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 13px;
+      border-radius: 4px;
+      background: #38bdf8;
+      color: #061826;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-dl:hover { background: #7dd3fc; }
+    .pages {
+      max-width: 820px;
+      margin: 18px auto 32px;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .page-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #ffffff;
+      border-radius: 4px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+    .missing {
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 24px;
+      text-align: center;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header class="bar" id="topBar">
+    <h1 class="bar-title"><span id="docTitle">Document Preview</span><span class="bar-meta" id="docPages"></span></h1>
+    <a id="docDownload" class="btn-dl" href="#" download>Download PDF ↓</a>
+  </header>
+  <main class="pages" id="pagesWrap"></main>
+  <script>
+    const DOCS = {"SOC_Alert_Triage_Investigation_Report":{"slug":"SOC_Alert_Triage_Investigation_Report","title":"SOC Alert Triage Investigation Report","pdfFile":"SOC_Alert_Triage_Investigation_Report.pdf","pages":["previews/SOC_Alert_Triage_Investigation_Report-p1.png"]},"SOC_Elastic_SIEM_Dashboard_Report":{"slug":"SOC_Elastic_SIEM_Dashboard_Report","title":"SOC Elastic SIEM Dashboard Report","pdfFile":"SOC_Elastic_SIEM_Dashboard_Report.pdf","pages":["previews/SOC_Elastic_SIEM_Dashboard_Report-p1.png"]},"SOC_Manual_Log_Investigation_Report":{"slug":"SOC_Manual_Log_Investigation_Report","title":"SOC Manual Log Investigation Report","pdfFile":"SOC_Manual_Log_Investigation_Report.pdf","pages":["previews/SOC_Manual_Log_Investigation_Report-p1.png"]},"SOC_Multi_Vector_Threat_Investigation_Report":{"slug":"SOC_Multi_Vector_Threat_Investigation_Report","title":"SOC Multi Vector Threat Investigation Report","pdfFile":"SOC_Multi_Vector_Threat_Investigation_Report.pdf","pages":["previews/SOC_Multi_Vector_Threat_Investigation_Report-p1.png","previews/SOC_Multi_Vector_Threat_Investigation_Report-p2.png","previews/SOC_Multi_Vector_Threat_Investigation_Report-p3.png","previews/SOC_Multi_Vector_Threat_Investigation_Report-p4.png","previews/SOC_Multi_Vector_Threat_Investigation_Report-p5.png","previews/SOC_Multi_Vector_Threat_Investigation_Report-p6.png","previews/SOC_Multi_Vector_Threat_Investigation_Report-p7.png","previews/SOC_Multi_Vector_Threat_Investigation_Report-p8.png","previews/SOC_Multi_Vector_Threat_Investigation_Report-p9.png"]},"Supporting_Linux_Administration_Access_Control":{"slug":"Supporting_Linux_Administration_Access_Control","title":"Supporting Linux Administration Access Control","pdfFile":"Supporting_Linux_Administration_Access_Control.pdf","pages":["previews/Supporting_Linux_Administration_Access_Control-p1.png"]},"Supporting_Network_Communication_Wireshark":{"slug":"Supporting_Network_Communication_Wireshark","title":"Supporting Network Communication Wireshark","pdfFile":"Supporting_Network_Communication_Wireshark.pdf","pages":["previews/Supporting_Network_Communication_Wireshark-p1.png"]},"VAPT_HTTP_Credential_Exposure_Report_Public_Copy":{"slug":"VAPT_HTTP_Credential_Exposure_Report_Public_Copy","title":"VAPT HTTP Credential Exposure Report Public Copy","pdfFile":"VAPT_HTTP_Credential_Exposure_Report_Public_Copy.pdf","pages":["previews/VAPT_HTTP_Credential_Exposure_Report_Public_Copy-p1.png"]},"VAPT_Password_Hash_Recovery_Report_Public_Copy":{"slug":"VAPT_Password_Hash_Recovery_Report_Public_Copy","title":"VAPT Password Hash Recovery Report Public Copy","pdfFile":"VAPT_Password_Hash_Recovery_Report_Public_Copy.pdf","pages":["previews/VAPT_Password_Hash_Recovery_Report_Public_Copy-p1.png"]},"VAPT_Recon_Intelligence_Assessment_Report":{"slug":"VAPT_Recon_Intelligence_Assessment_Report","title":"VAPT Recon Intelligence Assessment Report","pdfFile":"VAPT_Recon_Intelligence_Assessment_Report.pdf","pages":["previews/VAPT_Recon_Intelligence_Assessment_Report-p1.png"]},"VAPT_Unauthenticated_Bind_Shell_Report":{"slug":"VAPT_Unauthenticated_Bind_Shell_Report","title":"VAPT Unauthenticated Bind Shell Report","pdfFile":"VAPT_Unauthenticated_Bind_Shell_Report.pdf","pages":["previews/VAPT_Unauthenticated_Bind_Shell_Report-p1.png"]}};
+    const params = new URLSearchParams(location.search);
+    const key = (params.get('doc') || '').replace(/\.pdf$/i, '');
+    const doc = DOCS[key];
+    const isEmbed = params.get('embed') === '1';
+    if (isEmbed) document.getElementById('topBar').style.display = 'none';
+
+    const wrap = document.getElementById('pagesWrap');
+    if (!doc) {
+      wrap.innerHTML = '<div class="missing">Document preview not found.</div>';
+    } else {
+      document.title = doc.title + ' — Abhishek Garg';
+      document.getElementById('docTitle').textContent = doc.title;
+      document.getElementById('docPages').textContent = ' (' + doc.pages.length + (doc.pages.length === 1 ? ' page)' : ' pages)');
+      document.getElementById('docDownload').href = doc.pdfFile;
+      doc.pages.forEach((src, i) => {
+        const img = document.createElement('img');
+        img.className = 'page-img';
+        img.src = src;
+        img.alt = doc.title + ' — page ' + (i + 1);
+        if (i > 1) img.loading = 'lazy';
+        wrap.appendChild(img);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "SOC_Alert_Triage_Investigation_Report.pdf": {
+    "title": "SOC Alert Triage Investigation Report",
+    "pdfHref": "SOC_Alert_Triage_Investigation_Report.pdf",
+    "pages": [
+      "previews/SOC_Alert_Triage_Investigation_Report-p1.png"
+    ]
+  },
+  "SOC_Elastic_SIEM_Dashboard_Report.pdf": {
+    "title": "SOC Elastic SIEM Dashboard Report",
+    "pdfHref": "SOC_Elastic_SIEM_Dashboard_Report.pdf",
+    "pages": [
+      "previews/SOC_Elastic_SIEM_Dashboard_Report-p1.png"
+    ]
+  },
+  "SOC_Manual_Log_Investigation_Report.pdf": {
+    "title": "SOC Manual Log Investigation Report",
+    "pdfHref": "SOC_Manual_Log_Investigation_Report.pdf",
+    "pages": [
+      "previews/SOC_Manual_Log_Investigation_Report-p1.png"
+    ]
+  },
+  "SOC_Multi_Vector_Threat_Investigation_Report.pdf": {
+    "title": "SOC Multi Vector Threat Investigation Report",
+    "pdfHref": "SOC_Multi_Vector_Threat_Investigation_Report.pdf",
+    "pages": [
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p1.png",
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p2.png",
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p3.png",
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p4.png",
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p5.png",
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p6.png",
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p7.png",
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p8.png",
+      "previews/SOC_Multi_Vector_Threat_Investigation_Report-p9.png"
+    ]
+  },
+  "Supporting_Linux_Administration_Access_Control.pdf": {
+    "title": "Supporting Linux Administration Access Control",
+    "pdfHref": "Supporting_Linux_Administration_Access_Control.pdf",
+    "pages": [
+      "previews/Supporting_Linux_Administration_Access_Control-p1.png"
+    ]
+  },
+  "Supporting_Network_Communication_Wireshark.pdf": {
+    "title": "Supporting Network Communication Wireshark",
+    "pdfHref": "Supporting_Network_Communication_Wireshark.pdf",
+    "pages": [
+      "previews/Supporting_Network_Communication_Wireshark-p1.png"
+    ]
+  },
+  "VAPT_HTTP_Credential_Exposure_Report_Public_Copy.pdf": {
+    "title": "VAPT HTTP Credential Exposure Report Public Copy",
+    "pdfHref": "VAPT_HTTP_Credential_Exposure_Report_Public_Copy.pdf",
+    "pages": [
+      "previews/VAPT_HTTP_Credential_Exposure_Report_Public_Copy-p1.png"
+    ]
+  },
+  "VAPT_Password_Hash_Recovery_Report_Public_Copy.pdf": {
+    "title": "VAPT Password Hash Recovery Report Public Copy",
+    "pdfHref": "VAPT_Password_Hash_Recovery_Report_Public_Copy.pdf",
+    "pages": [
+      "previews/VAPT_Password_Hash_Recovery_Report_Public_Copy-p1.png"
+    ]
+  },
+  "VAPT_Recon_Intelligence_Assessment_Report.pdf": {
+    "title": "VAPT Recon Intelligence Assessment Report",
+    "pdfHref": "VAPT_Recon_Intelligence_Assessment_Report.pdf",
+    "pages": [
+      "previews/VAPT_Recon_Intelligence_Assessment_Report-p1.png"
+    ]
+  },
+  "VAPT_Unauthenticated_Bind_Shell_Report.pdf": {
+    "title": "VAPT Unauthenticated Bind Shell Report",
+    "pdfHref": "VAPT_Unauthenticated_Bind_Shell_Report.pdf",
+    "pages": [
+      "previews/VAPT_Unauthenticated_Bind_Shell_Report-p1.png"
+    ]
+  }
+}
